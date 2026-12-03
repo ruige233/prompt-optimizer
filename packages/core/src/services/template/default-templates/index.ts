@@ -168,6 +168,8 @@ import { imagePromptMigrationTemplate } from './image-prompt-migration';
 import { imagePromptMigrationTemplateEn } from './image-prompt-migration';
 import { template as videoPromptCompositionTemplate } from './video-prompt-composition/composition';
 import { template as videoPromptCompositionTemplateEn } from './video-prompt-composition/composition_en';
+// 本项目自建模板：由 scripts/build-builtin-templates.mjs 从 templates/**/*.json 生成
+import { CUSTOM_TEMPLATES } from './generated/custom-templates';
 
 // 简单的模板集合 - 模板自身已包含完整信息（id、name、language、type等）
 export const ALL_TEMPLATES = {
@@ -322,4 +324,6 @@ export const ALL_TEMPLATES = {
   imagePromptMigrationTemplateEn,
   videoPromptCompositionTemplate,
   videoPromptCompositionTemplateEn,
+  // 本项目自建模板（templates/ 生成，见 scripts/build-builtin-templates.mjs）
+  ...CUSTOM_TEMPLATES,
 };
