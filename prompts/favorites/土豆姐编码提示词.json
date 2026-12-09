@@ -1,0 +1,170 @@
+{
+  "version": "1.0",
+  "exportDate": "2026-12-09T12:00:00.000Z",
+  "favorites": [
+    {
+      "id": "fav-poteto-01",
+      "title": "让目标「妄想」一点（100 倍 / 删一半代码）",
+      "content": "让这个快 100 倍。\n删掉一半代码库，同时不弄坏任何东西。\n把我们修过的每一个 bug 都变成一个属性测试。\n找出所有隐含的不变式，对它们进行形式化证明，或找出反例。",
+      "description": "土豆姐（@poteto）原话：your prompts should feel a little delusional。用激进目标逼出结构性重做，而不是微调参数。四条可单独用，也可整段替换任务目标。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "编码智能体",
+        "提示词",
+        "性能优化"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "user"
+    },
+    {
+      "id": "fav-poteto-02",
+      "title": "撒一点实证（be empirical）",
+      "content": "保持实证（be empirical）：不要说「理论上会更快」，跑基准或测试，用数据证明。\n用实证证明（prove empirically）。",
+      "description": "只需在提示词里加上「保持实证 / 用实证证明」，agent 就不敢只靠口头论证，必须跑测试拿数据。作者称之为作弊码（cheat code）。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "编码智能体",
+        "提示词",
+        "验证"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "system"
+    },
+    {
+      "id": "fav-poteto-03",
+      "title": "万能防跑偏：先复述目标",
+      "content": "用你自己的话复述一遍：你认为我的目标是什么，以及我想解决的问题是什么。",
+      "description": "土豆姐使用频率最高的一句起手式，开新任务前必发。低成本发现「模型理解的目标和我说的不是一回事」。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "起手式",
+        "提示词",
+        "防跑偏"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "user"
+    },
+    {
+      "id": "fav-poteto-04",
+      "title": "不会术语时：先翻译成专业词再动手",
+      "content": "我缺乏精准描述我想要效果的专业词汇：【用大白话描述你想要的效果】。\n\n请先把我的描述翻译成该领域最精准的专业术语，问我 2~3 个关键问题把细节钉死，然后用你自己的话复述一遍我的目标，确认无误后再写代码。",
+      "description": "原文依赖作者的 /sharpen 与 /in-your-own-words 私有 skill，这里是通用版。适合「我知道要什么但不知道怎么叫」的场景。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "提示词",
+        "需求澄清",
+        "编码智能体"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "user"
+    },
+    {
+      "id": "fav-poteto-05",
+      "title": "给 AGENTS.md / skills 瘦身（带消融盲测）",
+      "content": "审计这个仓库中所有面向 agent 的非结构化文本（AGENTS.md、skills、cursor rules、架构/规格 markdown 文档），并尽可能把它们替换成可执行的代码、类型、lint 和测试。然后用实证证明哪些文本真正配得上它所占用的上下文窗口。\n\n1. 盘点：列出每一个文档、规则和 skill 文件及其字节大小，并把每一条主张归入以下几类：\n- 复述了代码或类型（删除）\n- 可机械强制执行（转换成 linter、编译器检查、带类型的 API 或测试，然后删除这段文字）\n- 无法化约的判断（可考虑保留，但前提是简洁）\n\n2. 精简并强制执行：先把可强制执行的规则移入 CI/lint/测试，删除失效的文字，并把根指令缩减到只剩自动检查无法捕捉的内容。\n\n3. 在保留任何剩余的指令/skills 之前，运行一次盲测消融评估：\n- 从这个仓库中挑选 1 到 2 个具有客观评分标准和压力测试的代表性真实任务。\n- 运行前预先登记一条精简规则（例如：除非较大的文本集合的中位数比更小的集合至少高 2 分，否则丢弃较大的文本集合）。\n- 在只在被测文本上存在差异的干净提交上，为每种条件运行 3 次全新且相互隔离的重复实验：\n- A：完整的当前指令/skills\n- B：仅领域相关的指令\n- C：仅最小根指令（0 个 skills/额外文档）\n- 审计对话记录是否存在泄漏（核实哪些文件实际被打开过，而哪些只是放在 system prompt 里）。\n- 只对盲化后的 diff + 构建产物进行评分（去掉分支名、SHA 和备注），使用一个独立的评判模型 + 自动化探测测试。\n\n4. 报告记分卡、哪些文档/skills 从未被打开过、额外文本在哪些地方有害或有帮助，并删除所有未通过预先登记的精简规则的内容。把任何反复出现的失败模式变成测试或 lint，而不是新的文字说明。",
+      "description": "X 上 5.8 万收藏的镇站神帖。核心思想：能写成代码、类型、lint、测试的规矩都写成代码；剩下的文本要不要留，用预登记的剪枝规则 + A/B/C 盲测消融说话。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "上下文工程",
+        "AGENTS.md",
+        "评估"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "system"
+    },
+    {
+      "id": "fav-poteto-06",
+      "title": "代码注释「除草剂」",
+      "content": "扫描当前仓库，找出所有可以清理掉的无用代码注释和临时变通写法（workaround），同时保留那些确实必须存在的注释（比如解释浏览器底层怪癖或第三方接口 bug 的注释）。\n\n先不要改代码，回来给我一份高层方案，明确区分：\n1. 哪些无用或过时的注释可以直接删掉；\n2. 哪些临时变通办法最好从第一性原理出发通过重构彻底解决，从而把 hack 和注释一起消灭。",
+      "description": "原文依赖 /poteto-mode、/swarm、/no-comments，这里改成通用版。先出方案再动代码，避免一次性大改。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "代码质量",
+        "重构",
+        "编码智能体"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "user"
+    },
+    {
+      "id": "fav-poteto-07",
+      "title": "从「微观管理 agent」转向「改造 agent 友好的架构」",
+      "content": "翻看这个仓库过去的 Git 提交记录，找出 Agent（或开发者）在代码质量、性能或 Bug 上最常反复掉进去的坑。\n\n制定一份高层重构方案，把代码库改造成「对 Agent 更友好」的架构（更强的类型与不变式、清晰的模块边界、自动化检查，让最容易照抄的写法默认就是正确的写法）。遇到未决问题先通过写原型验证自己找答案，不要全推给我决定，最后带着真实数据支撑的方案交给我审阅。",
+      "description": "原文依赖 pstack 的 /correct、/architect、/recall 与 Grok Bot。要点：别逐条纠正 agent 的错，改用架构和检查把错误路径封死。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "架构",
+        "编码智能体",
+        "重构"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "user"
+    },
+    {
+      "id": "fav-poteto-08",
+      "title": "多开时追进度（catch me up）",
+      "content": "帮我补上自上次我发消息以来的所有进展，如果有需要我处理的事项，给我足够的上下文（执行摘要），让我能做出决断。",
+      "description": "土豆姐并行开 16 个项目时最常用的一句；原文只去掉了她的 /bro 前缀命令，其余逐字保留。适合离开一阵回到 agent 会话时先发。",
+      "createdAt": 1796817600000,
+      "updatedAt": 1796817600000,
+      "tags": [
+        "土豆姐",
+        "提示词",
+        "多任务",
+        "进度同步"
+      ],
+      "useCount": 0,
+      "functionMode": "basic",
+      "optimizationMode": "user"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-poteto",
+      "name": "土豆姐提示词",
+      "description": "来源：公众号「赛博进化手记2077」整理的 @poteto 高赞提示词，8 条通用版。",
+      "color": "#7C5CFF",
+      "createdAt": 1796817600000,
+      "sortOrder": 0
+    }
+  ],
+  "tags": [
+    "土豆姐",
+    "编码智能体",
+    "提示词",
+    "上下文工程",
+    "AGENTS.md",
+    "代码质量",
+    "起手式",
+    "防跑偏",
+    "需求澄清",
+    "性能优化",
+    "验证",
+    "架构",
+    "重构",
+    "评估",
+    "多任务",
+    "进度同步"
+  ]
+}
