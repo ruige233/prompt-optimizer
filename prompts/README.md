@@ -18,7 +18,8 @@
 prompts/
 ├── README.md
 └── favorites/
-    └── 土豆姐编码提示词.json      # 8 条，来源：公众号「赛博进化手记2077」整理 @poteto 的高赞提示词
+    ├── 土豆姐编码提示词.json      # 8 条，来源：公众号「赛博进化手记2077」整理 @poteto 的高赞提示词
+    └── master-prompt.json        # 7 条，来源：gabriel（@gabriel1）《the master prompt (fix any vibecoded project)》
 ```
 
 ## 怎么用（导入 App 的收藏）
@@ -32,7 +33,26 @@ prompts/
    或者把文本粘到底部的 JSON 输入框里导入
 4. 合并策略默认 `skip`：同名内容不会重复导入，改动后再导一次即可（想覆盖就选 `overwrite`）
 
-导入后可用的筛选维度：分类「土豆姐提示词」、标签（`土豆姐` / `编码智能体` / `上下文工程` / `AGENTS.md` 等）。
+导入后可用的筛选维度：分类「土豆姐提示词」/「master prompt」、标签（`土豆姐` / `编码智能体` / `上下文工程` /
+`AGENTS.md` / `重构` / `需求澄清` / `验证` 等）。
+
+### master-prompt.json 收的是什么
+
+gabriel（@gabriel1）2026-12-09 发布在 X 的通用 master prompt，中文全文版。对代码、研究、文档、演示都适用，
+核心是「意图优先 → 拉远看 → 质疑一切 → 无情简化 → 界面傻瓜化 → 证明而非假设 → 最短端到端路径」。
+
+| id | 条目 | 怎么用 |
+|---|---|---|
+| `fav-masterprompt-01` | master prompt 全文（约 5.5k 字） | 系统提示词，整段塞进长任务会话 |
+| `fav-masterprompt-02` | 起手式：先复述我真正的意图 | 用户消息，开新任务前先发 |
+| `fav-masterprompt-03` | 质疑 top 10 | 用户消息，评审已堆很多层的项目 |
+| `fav-masterprompt-04` | 无情简化：复杂度砍 2–4x | 用户消息，要求先交简化计划再动手 |
+| `fav-masterprompt-05` | 证明而不是假设 | 系统提示词，治「说完成但没跑」 |
+| `fav-masterprompt-06` | 交付格式：先给方案，别先给代码 | 用户消息，固定汇报格式 |
+| `fav-masterprompt-07` | 拉远看：先给 10 个方向的方案 | 用户消息，方案阶段逼出更便宜的解法 |
+
+注意：原文第 5 节会顺带改你的 UI。想保持界面原样，在会话里补一句
+「not change the output of the code except bugs」（除了 bug，别改代码的输出）。
 
 ## 格式（收藏导出，version 1.0）
 
